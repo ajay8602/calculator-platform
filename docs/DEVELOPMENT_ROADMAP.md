@@ -7,7 +7,7 @@
 - [x] Adopt guest-first access: core discovery and calculations work without registration.
 - [ ] Confirm product name and MVP audience.
 - [x] Propose and document the first ten calculators.
-- [ ] Confirm technology choices and deployment target.
+- [x] Select initial development stack: Next.js, React, TypeScript, Tailwind CSS.
 - [x] Define the security engineering baseline and threat model.
 
 ## Phase 1 — Problem-based discovery MVP
@@ -21,19 +21,23 @@
 - [ ] Define transparent guest AI usage limits and deterministic fallback behavior.
 
 ## Phase 2 — Direct calculator discovery
-- [ ] Add calculator categories and searchable catalogue.
+- [x] Implement the initial catalogue-driven homepage category grid.
+- [x] Implement initial calculator search and category filtering.
 - [ ] Add calculator detail pages with guides and worked examples.
 - [ ] Add shared navigation between problem-based and direct discovery.
 - [ ] Ensure all core browsing, guides, and calculations work for guests.
 
 ## Phase 3 — Application and calculator framework
-- [ ] Initialise Next.js + TypeScript application.
-- [ ] Add Tailwind CSS and shared layout.
+- [x] Initialise Next.js + TypeScript application scaffold.
+- [x] Add Tailwind CSS and shared root layout.
+- [x] Add initial baseline security response headers.
 - [ ] Define shared input/result/formula contracts.
 - [ ] Add schema-based server-side validation, formatting, and unit utilities.
 - [ ] Add reusable result and explanation components.
-- [ ] Add secure response headers, bounded request handling, and rate limiting where endpoints exist.
+- [ ] Add rate limiting, request bounds, and abuse controls for API endpoints.
+- [ ] Add CSP with deployment-appropriate nonce handling.
 - [ ] Add lint, type-check, tests, production build, dependency scanning, and secret scanning workflows.
+- [ ] Run local install, typecheck, lint, and production build; fix all findings.
 
 ## Phase 4 — First calculators
 - [ ] Home-loan EMI
