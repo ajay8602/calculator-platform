@@ -14,6 +14,7 @@ An all-in-one, user-friendly platform for practical calculators across finance, 
 
 - [Project vision](docs/PROJECT_VISION.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
+- [Homepage UX specification](docs/HOMEPAGE_UX_SPEC.md)
 - [Calculator catalogue](docs/CALCULATOR_CATALOGUE.md)
 - [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
