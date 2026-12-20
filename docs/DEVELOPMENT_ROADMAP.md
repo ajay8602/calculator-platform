@@ -5,11 +5,11 @@
 - [x] Agree on two complementary discovery paths: direct calculator browsing and problem-based discovery.
 - [x] Prioritise problem-based discovery as the first guided user journey.
 - [ ] Confirm product name and MVP audience.
-- [ ] Prioritise the first 5–10 calculators.
+- [x] Propose and document the first ten calculators.
 - [ ] Confirm technology choices and deployment target.
 
 ## Phase 1 — Problem-based discovery MVP
-- [ ] Define the calculator catalogue metadata required for recommendations.
+- [x] Define the calculator catalogue metadata required for recommendations.
 - [ ] Design the problem-description entry experience.
 - [ ] Define intent extraction and calculator matching rules.
 - [ ] Define follow-up questions for missing or ambiguous information.
