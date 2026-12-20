@@ -23,11 +23,17 @@ Record important decisions here, including context, options considered, decision
 ## D-004: Provide two complementary calculator discovery paths
 - Status: Accepted
 - Context: Some users already know which calculator they want; others know their problem but do not know which calculator can help.
-- Decision: Support both (1) direct discovery through categories and calculator search, and (2) problem-based discovery where users describe their problem in natural language and receive relevant calculator recommendations.
-- Consequences: Both paths lead to the same calculator catalogue and calculator pages, so guides, formulas, validation, and calculation behavior remain consistent. Recommendations must explain why a calculator fits and ask follow-up questions when important details are missing.
+- Decision: Support direct discovery through categories and search, plus problem-based discovery through natural-language descriptions.
+- Consequences: Both paths lead to the same catalogue and calculator pages.
 
 ## D-005: Prioritise problem-based discovery for the first guided experience
 - Status: Accepted
-- Context: A user may know the outcome they want but not the name of the calculator. This is a key differentiator for the platform.
-- Decision: Build the problem-description flow first: the user describes a problem, the platform identifies the intended calculation, asks for essential missing details, and recommends the best-fit calculator with alternatives and clear next steps. Keep direct category/search discovery as a complementary path in the product plan.
-- Consequences: The first discovery workflow must be designed around natural-language problem intake, catalogue-grounded recommendations, transparent reasoning, follow-up questions, and passing confirmed inputs into the selected calculator.
+- Context: Users may know their desired outcome but not the calculator's name.
+- Decision: Build the problem-description flow first, while retaining direct browsing as a complementary path.
+- Consequences: The first discovery workflow needs natural-language intake, catalogue-grounded recommendations, transparent reasoning, follow-up questions, and input handoff.
+
+## D-006: Use a hybrid calculator recommendation approach
+- Status: Accepted
+- Context: Keyword-only matching is brittle, while relying entirely on AI can produce inconsistent or unsupported recommendations.
+- Decision: Combine deterministic rules and keyword/metadata matching with AI-assisted understanding of natural-language problems. AI may identify intent, extract candidate inputs, and help interpret ambiguity, but recommendations must resolve to entries in the maintained calculator catalogue. Ask users to confirm critical extracted values and ask follow-up questions when required details are missing. Actual calculations must run through tested, deterministic calculator functions, never be delegated to AI-generated arithmetic.
+- Consequences: The discovery engine needs a structured catalogue, a transparent matching/ranking layer, an AI interpretation adapter that can be replaced or disabled, validation and confirmation steps, and automated tests. The platform must remain useful through catalogue search and deterministic rules if the AI service is unavailable.
