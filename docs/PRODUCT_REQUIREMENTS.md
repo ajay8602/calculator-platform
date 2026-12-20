@@ -92,3 +92,16 @@ Show the formula, assumptions, units, rounding policy, and a plain-language expl
 - Calculation logic is separated from UI components and AI interpretation.
 - Core formulas and recommendation rules have automated tests, including edge cases.
 - Pages work on mobile and desktop.
+
+## Combined homepage discovery experience
+
+The homepage must offer two complementary ways to reach a calculator:
+
+1. **Describe a problem:** The user enters a natural-language goal or question and receives catalogue-grounded calculator recommendations.
+2. **Browse categories:** The user optionally selects a category and browses the calculators available in it.
+
+These paths should be visible together on the homepage. Category browsing must remain useful without entering a problem description, and problem-based discovery must work without selecting a category.
+
+If a user supplies both a problem description and a category, treat the category as additional context or a ranking preference. Do not silently hide otherwise relevant calculators solely because they belong to another category; explain when a strong match is outside the selected category and allow the user to broaden the search.
+
+Both paths must use the same maintained calculator catalogue and lead to the same calculator pages, guides, validation, and deterministic calculation functions.
