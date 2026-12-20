@@ -3,11 +3,10 @@
 ## 1. Purpose
 
 The homepage is the main entry point to the calculator platform. It must help two kinds of visitors:
-
 - People who know the problem they want to solve but do not know which calculator to use.
 - People who already know the topic or calculator category and want to browse directly.
 
-Both paths must remain equally discoverable and lead into the same maintained calculator catalogue.
+Both paths are available to guests and lead into the same maintained calculator catalogue.
 
 ## 2. Homepage goals
 
@@ -15,25 +14,17 @@ Both paths must remain equally discoverable and lead into the same maintained ca
 2. Make problem-based discovery the primary guided action without hiding direct browsing.
 3. Let visitors browse categories without entering a problem.
 4. Support an optional category preference alongside a problem description.
-5. Build trust by explaining what recommendations do and by not promising unsupported answers.
-6. Keep the experience useful on mobile, tablet, and desktop.
-7. Do not require sign-in for basic discovery or calculations.
+5. Build trust by explaining recommendations and not promising unsupported answers.
+6. Let a visitor experience useful functionality without registering.
+7. Keep the experience useful on mobile, tablet, and desktop.
 
 ## 3. Page structure and order
 
 ### A. Header
-
-Elements:
 - Platform logo/name (working name until the product name is confirmed).
 - Navigation links: Home, All Calculators, How It Works.
 - Search entry point for calculator name, category, or task.
-- No account/login action in the MVP header.
-
-Behaviour:
-- Logo returns to the homepage.
-- All Calculators opens the catalogue browsing page.
-- How It Works explains problem discovery and calculator guides.
-- Header remains compact on small screens; navigation can collapse into an accessible menu.
+- Do not make registration the primary homepage action. A subtle Sign in link may be offered, but it must not block guest use.
 
 ### B. Hero and problem-description input
 
@@ -43,20 +34,17 @@ Suggested supporting text: "Describe what you're trying to work out. We'll help 
 
 Elements:
 - Multi-line text area with a natural-language prompt.
-- Example prompt below or inside the empty state, such as: "I want to buy a house and estimate my monthly loan EMI."
+- Example prompt: "I want to buy a house and estimate my monthly loan EMI."
 - Optional category selector, defaulting to "All categories".
 - Primary action: **Find the right calculator**.
-- Helper text: "You can also browse calculators by category below."
+- Helper text: "Try it free—no account required. You can also browse calculators by category below."
 
 Behaviour:
 - Problem description is required to submit this path.
-- Category selection is optional.
-- Submitting a problem with no category searches the full active catalogue.
-- Submitting a problem with a category passes that category as a ranking preference/context, not a strict filter by default.
-- Disable the submit action while input is empty or a request is processing.
-- Preserve the user's text if the request fails so they can retry.
-- Show a clear loading state and an understandable error/retry state.
-- Support Enter only when it does not interfere with multi-line text entry; Ctrl/Cmd+Enter may submit.
+- Category selection is optional and acts as ranking context.
+- Preserve the user's text if a request fails so they can retry.
+- Show loading, error, and retry states.
+- Do not demand sign-in before discovery.
 
 ### C. Category browsing
 
@@ -64,146 +52,94 @@ Suggested heading: **Browse by category**
 
 Supporting text: "Already know what you're looking for? Explore calculators by topic."
 
-Display category cards in a responsive grid. Each card includes:
-- Category icon or simple illustration.
-- Category name.
-- One-line description.
-- Count of active calculators, when catalogue data is available.
-- Clear interactive affordance.
+Display category cards generated from active catalogue data. Each card includes category name, short description, and active calculator count when available. Do not show empty categories or invented counts.
 
-Initial categories based on the catalogue and product vision:
-- Finance
-- Mathematics & Everyday
-- Health & Fitness
-- Education
-- IT & DevOps
-- Business
-- Travel
-- Engineering & Construction (show only when active catalogue entries exist)
+Category browsing works without AI and without an account.
 
-Do not display empty categories or invented calculator counts. Category names and counts must come from catalogue data. The category list can grow without changing the homepage component structure.
+### D. Get started with a calculator
 
-Behaviour:
-- Selecting a category opens its category listing page.
-- Category listing includes a short introduction, available calculators, and a way to return to all categories.
-- Selecting a calculator opens its detail/calculator page.
-- Category browsing must work without invoking AI.
+Show a curated list of active calculators. Do not label items "Popular" unless actual usage analytics support that claim.
 
-### D. Popular calculators
-
-Suggested heading: **Popular calculators** or **Get started with a calculator**.
-
-Show a small curated list of active calculators with:
-- Calculator name.
-- Short purpose.
-- Category label.
-- Link to open the calculator.
-
-For the initial MVP, the list may be curated from the active catalogue; do not imply popularity based on usage analytics unless actual analytics support that claim. If no popularity data exists, use "Get started with a calculator" rather than "Popular".
+Each card includes calculator name, purpose, category, and a link to open the calculator. Opening and using supported calculators does not require registration.
 
 ### E. How it works
 
-Three concise steps:
 1. Describe a problem or browse a category.
-2. Choose the recommended calculator or one you selected.
+2. Choose a recommended calculator or one you selected.
 3. Enter or confirm values and review the result, formula, and assumptions.
 
-Include a short note that recommendations help identify a suitable tool; the calculator itself performs the calculation using its defined formula.
+Explain that recommendations help identify a suitable tool; deterministic calculator code performs the actual calculation.
 
 ### F. Footer
 
-Include:
-- Links to All Calculators and How It Works.
-- About / project information when available.
-- Privacy and terms links when those pages exist.
-- A concise disclaimer that calculators provide estimates or informational results and users should review the assumptions relevant to their situation.
+Include working links to calculator browsing and product information. Add privacy/terms links only when those pages exist. Include concise, appropriate disclaimers.
 
-Do not show non-functional links or placeholder legal claims.
+## 4. Guest experience and contextual account prompts
 
-## 4. Problem discovery result states
+The homepage and core calculator journey are guest-accessible. Registration must not be required to browse, search, discover a calculator, read guides, enter values, calculate, or view ordinary results.
 
-After a user submits a problem, display results in a clear section or dedicated result view.
+Show an account prompt only after a guest explicitly requests a feature that needs persistent identity, such as:
+- Save this calculation.
+- Keep calculation history across visits.
+- Save favourites or scenarios.
+- Sync a workspace across devices.
+
+Prompt content must explain the specific benefit and allow dismissal. Do not interrupt a calculation with an unrelated signup modal. Preserve the current task and inputs while the prompt is shown. After successful registration/sign-in, ask for consent before transferring guest work into the account. If the visitor dismisses the prompt, return them to their current work.
+
+AI discovery may have a clearly disclosed usage allowance. When the allowance is reached, explain it and keep deterministic search/browsing available. Do not invent exact quotas before product and infrastructure testing.
+
+## 5. Discovery result states
 
 ### Recommended
-
-- Best-fit calculator first.
-- Explain why it matches the problem.
-- Show which required details are already available and which are missing.
-- Show a primary action to continue to that calculator.
-- Show a small number of relevant alternatives with a short explanation of how they differ.
-- If the user selected a category but the best match is outside it, explain why and allow them to broaden results.
+- Best-fit calculator first with a plain-language reason.
+- Show missing required details and available alternatives.
+- Provide a clear action to continue to the calculator.
+- Explain when a stronger match is outside an optional category preference.
 
 ### Needs clarification
-
 - Ask the single most useful next question.
-- Preserve the original problem text and any confirmed values.
-- Do not ask again for information already supplied.
-- Make it possible to revise the problem or browse categories instead.
+- Preserve the problem text and already supplied values.
+- Allow the visitor to revise or browse instead.
 
 ### No confident match
+- Do not fabricate a recommendation.
+- Offer catalogue search, categories, and rephrasing.
 
-- Say that no suitable calculator was identified yet; do not fabricate a recommendation.
-- Offer catalogue search and category browsing.
-- Allow the user to rephrase the problem.
-- If there are plausible but weak matches, label them as possible options rather than a confident recommendation.
-
-### AI unavailable
-
+### AI unavailable or guest AI allowance reached
 - Continue with deterministic keyword, synonym, and metadata matching.
-- Do not claim that AI interpretation was performed.
-- If deterministic matching cannot identify a suitable calculator, fall back to search and categories.
+- Explain that AI assistance is temporarily unavailable or the guest allowance has been reached.
+- Do not claim AI interpretation was performed when it was not.
 
-## 5. Search behaviour
+## 6. Search behaviour
 
-Search should support:
-- Calculator name and aliases.
-- Category names.
-- Common task phrases and catalogue keywords.
+Search calculator names, aliases, category names, and common task phrases. Results must come from active catalogue entries. Search is available without an account.
 
-Search results should show calculator name, category, short description, and route. Search must be grounded in active catalogue entries. A search with no results should offer category browsing and a revised query.
-
-## 6. Responsive layout
+## 7. Responsive layout
 
 ### Desktop
-- Constrained content width with a clear visual hierarchy.
-- Hero/problem input prominent near the top.
-- Optional category preference adjacent to or below the input.
-- Category cards in a multi-column grid.
-- Popular/get-started calculators below categories or beside explanatory content when space permits.
+Constrained content width, prominent problem input, optional category context, multi-column category grid, and curated calculator links.
 
 ### Tablet
-- Reduce category grid columns while keeping cards readable.
-- Keep the problem input full-width within the content area.
-- Avoid horizontal scrolling for navigation or cards.
+Reduce grid columns while keeping cards readable. Avoid horizontal scrolling.
 
 ### Mobile
-- Single-column content.
-- Problem input and primary action span available width.
-- Category cards use one or two columns depending on available width.
-- Navigation collapses accessibly.
-- Avoid sticky UI that obscures the input, results, or keyboard focus.
+Single-column layout, full-width input/action, responsive category cards, accessible collapsed navigation, and no sticky element obscuring content or focus.
 
-## 7. Accessibility and content requirements
+## 8. Accessibility and content requirements
 
-- Meet the project's WCAG 2.2 AA target.
-- Use semantic headings in a logical hierarchy.
-- Give all form controls persistent accessible labels; placeholders are examples, not labels.
-- Ensure all actions work with keyboard and have visible focus.
-- Announce loading, errors, and discovery results appropriately to assistive technology.
-- Do not rely on colour or icons alone to communicate meaning.
+- Target WCAG 2.2 AA.
+- Use semantic headings and persistent accessible form labels.
+- Ensure keyboard access and visible focus.
+- Announce loading, errors, and results to assistive technology.
+- Do not rely on colour alone.
 - Respect reduced-motion preferences.
-- Use plain language and explain technical terms.
-- Keep category cards and calculator cards as real links or buttons with meaningful accessible names.
+- Use plain language.
 
-## 8. Data and component boundaries
+## 9. Data and component boundaries
 
-Homepage data must come from the maintained catalogue:
-- Active categories and descriptions.
-- Active calculator counts.
-- Calculator cards and routes.
-- Curated starter calculators.
+Homepage data comes from the maintained catalogue: active categories, calculator counts, calculator cards, and curated starter tools.
 
-Suggested UI components:
+Suggested components:
 - `SiteHeader`
 - `HomepageHero`
 - `ProblemDescriptionForm`
@@ -216,42 +152,39 @@ Suggested UI components:
 - `SiteFooter`
 - `DiscoveryResults`
 - `FollowUpQuestion`
+- `ContextualAccountPrompt`
 
-Keep matching, interpretation, ranking, and calculation logic out of presentational components. The homepage submits a discovery request and renders the structured result.
+Keep matching, interpretation, ranking, and calculation logic outside presentational components.
 
-## 9. MVP scope
+## 10. MVP scope
 
 Included:
-- Responsive homepage.
-- Problem-description input.
-- Optional category preference.
-- Category browsing from catalogue data.
-- Search by calculator name/category/task.
-- Curated starter calculator links.
-- How-it-works content.
-- Recommendation, clarification, no-match, and AI-unavailable states.
-- Keyboard and screen-reader support.
+- Responsive guest-first homepage.
+- Problem-description input and optional category context.
+- Catalogue-driven category browsing and search.
+- Curated starter calculators.
+- Public guides and guest calculator usage.
+- Recommendation, clarification, no-match, loading, error, and AI-unavailable states.
+- Contextual account prompt design for future persistent features.
+- Accessible interactions.
 
 Deferred:
-- User accounts and saved history.
-- Personalised recommendations.
+- Authentication implementation until persistent account features are built.
+- Saved history and cross-device sync.
+- Premium tiers and payment.
 - Usage-based popularity ranking until analytics exist.
 - Reviews, ratings, comments, and social features.
-- Complex filters and comparison dashboards.
-- AI chat that is unrelated to selecting a calculator.
 
-## 10. Homepage acceptance checklist
+## 11. Homepage acceptance checklist
 
-- [ ] A first-time visitor can understand the platform's purpose.
-- [ ] A visitor can submit a problem without choosing a category.
-- [ ] A visitor can choose a category without entering a problem.
-- [ ] A visitor can provide both a problem and optional category context.
-- [ ] Category preference influences ranking but does not silently hide a materially better match.
-- [ ] Category cards and calculator counts are catalogue-driven.
-- [ ] Empty categories are not shown.
-- [ ] Search returns only active catalogue calculators.
-- [ ] Discovery has recommended, clarification, no-match, loading, error, and AI-unavailable states.
-- [ ] No recommendation or calculation is fabricated.
-- [ ] Homepage works on mobile, tablet, and desktop.
-- [ ] All controls are keyboard accessible and have accessible labels.
-- [ ] Basic discovery and calculator access do not require sign-in.
+- [ ] Visitor can describe a problem without signing in.
+- [ ] Visitor can browse categories without signing in.
+- [ ] Visitor can search without signing in.
+- [ ] Visitor can open a supported calculator, calculate, and view results without signing in.
+- [ ] No empty categories or fabricated catalogue counts.
+- [ ] Discovery has recommendation, clarification, no-match, loading, error, and fallback states.
+- [ ] AI limits are transparent and do not disable basic browsing/calculation.
+- [ ] Registration is not demanded before core value.
+- [ ] Account prompts are contextual, dismissible, and preserve guest work.
+- [ ] Guest work is transferred only after authentication and explicit consent.
+- [ ] Homepage is responsive and keyboard accessible.
