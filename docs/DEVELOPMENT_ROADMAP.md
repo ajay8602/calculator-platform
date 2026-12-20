@@ -7,10 +7,11 @@
 - [ ] Confirm product name and MVP audience.
 - [x] Propose and document the first ten calculators.
 - [ ] Confirm technology choices and deployment target.
+- [x] Define the security engineering baseline and threat model.
 
 ## Phase 1 — Problem-based discovery MVP
 - [x] Define the calculator catalogue metadata required for recommendations.
-- [ ] Design the problem-description entry experience.
+- [x] Design the problem-description entry experience.
 - [ ] Define intent extraction and calculator matching rules.
 - [ ] Define follow-up questions for missing or ambiguous information.
 - [ ] Show the best-fit calculator, alternatives, and reasons for each recommendation.
@@ -24,11 +25,12 @@
 
 ## Phase 3 — Application and calculator framework
 - [ ] Initialise Next.js + TypeScript application.
-- [ ] Add styling system and shared layout.
+- [ ] Add Tailwind CSS and shared layout.
 - [ ] Define shared input/result/formula contracts.
-- [ ] Add schema-based validation, formatting, and unit utilities.
+- [ ] Add schema-based server-side validation, formatting, and unit utilities.
 - [ ] Add reusable result and explanation components.
-- [ ] Add lint, type-check, test, and build workflows.
+- [ ] Add secure response headers, bounded request handling, and rate limiting where endpoints exist.
+- [ ] Add lint, type-check, tests, production build, dependency scanning, and secret scanning workflows.
 
 ## Phase 4 — First calculators
 - [ ] Home-loan EMI
@@ -40,6 +42,7 @@
 ## Phase 5 — Quality and expansion
 - [ ] Add scenario comparison where appropriate.
 - [ ] Improve accessibility, SEO, and performance.
+- [ ] Conduct security review and dynamic testing before production release.
 - [ ] Collect feedback and prioritise next calculators.
-- [ ] Consider accounts, saved calculations, and exports only after validating the need.
+- [ ] Consider accounts, saved calculations, and exports only after validating the need and defining security/privacy controls.
 - [ ] Add further domains based on demand.
