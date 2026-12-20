@@ -37,17 +37,51 @@ calculator-platform/
 └── README.md
 ```
 
-## Calculator discovery module
-The discovery experience should use a maintained catalogue of calculators. Each catalogue entry should describe:
-- Stable calculator ID, name, category, and route.
-- Problem types and common phrases it addresses.
-- Intended audience and use cases.
-- Required and optional inputs, including units.
-- Related calculators and alternative tools.
-- Guide/example availability.
-- Relevant cautions and limitations.
+## Hybrid calculator discovery and recommendation engine
 
-A discovery flow can combine category browsing, keyword search, guided questions, and natural-language problem matching. Keep recommendation logic separate from calculator execution. Recommendations should return catalogue-backed calculator IDs and explain their relevance.
+### Design principle
+Use AI to understand what a person means; use the maintained catalogue and deterministic code to decide which tools exist and to perform calculations. AI is an interpretation aid, not the source of truth for calculator availability, formulas, or numerical results.
+
+### Request flow
+1. Accept a free-text problem description.
+2. Run deterministic preprocessing and metadata/keyword matching against the catalogue.
+3. Optionally use an AI interpretation adapter to identify intent, entities, candidate input values, units, and ambiguity in the user's description.
+4. Normalize extracted values and validate them against calculator input schemas.
+5. Combine semantic intent match, metadata/keyword match, and input compatibility into a ranked set of catalogue calculator IDs.
+6. If critical information is missing or confidence is low, ask a focused follow-up question rather than making an unsupported assumption.
+7. Explain why the top recommendation fits and show relevant alternatives with their differences.
+8. After user confirmation, pass validated values to the selected calculator UI.
+9. Run the calculator's deterministic, tested calculation function and display formula, assumptions, units, and result explanation.
+
+### Deterministic fallback
+If the AI adapter is unavailable, the platform must still provide catalogue browsing, keyword search, metadata matching, and rule-based recommendations. The UI should not imply that AI analysis occurred when it did not.
+
+### Catalogue metadata
+Each calculator entry should define:
+- Stable ID, name, category, route, and short description.
+- Intents, problem types, keywords, synonyms, and example user phrases.
+- Intended audience and common use cases.
+- Required and optional inputs, types, units, and validation constraints.
+- Related calculator IDs and alternative tools.
+- Guide, formula, worked example, assumptions, and limitations.
+- Recommendation rules or tags that help distinguish it from similar calculators.
+
+### Ranking and explainability
+- Only recommend calculator IDs present in the maintained catalogue.
+- Use deterministic scoring signals such as intent match, required-input compatibility, domain tags, and explicit user goals.
+- Treat AI-proposed intent and extracted values as candidates that must be validated.
+- Return a short reason for each recommendation, not just a score.
+- Do not invent missing values; mark unknown fields and ask for confirmation.
+- Keep ranking logic testable and independent of the AI provider.
+
+### Suggested module boundaries
+- `catalogue/`: typed calculator metadata and lookup.
+- `matching/`: keyword, synonym, metadata, and rule-based matching.
+- `interpretation/`: provider-neutral AI adapter for intent and entity extraction.
+- `ranking/`: deterministic scoring and alternative selection.
+- `questions/`: missing-information and clarification rules.
+- `handoff/`: validated prefill data passed to calculator pages.
+- `explanations/`: user-facing recommendation reasons.
 
 ## Calculator module contract
 Each calculator should separate:
@@ -62,4 +96,4 @@ Each calculator should separate:
 Calculation functions should not read browser state, perform network calls, or depend on UI components.
 
 ## Quality gates
-Every change should pass formatting/linting, TypeScript checks, unit tests, and a production build. High-impact calculators require formula review and explicit assumptions. Discovery logic should be tested for ambiguous descriptions, missing details, and irrelevant matches.
+Every change should pass formatting/linting, TypeScript checks, unit tests, and a production build. High-impact calculators require formula review and explicit assumptions. Discovery logic should be tested for ambiguous descriptions, missing details, irrelevant matches, AI-unavailable fallback, and invalid extracted values.
