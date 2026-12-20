@@ -2,44 +2,78 @@
 
 ## Core user journeys
 
-### Find a calculator
-A user browses categories, searches by a task or phrase, or answers a short guided flow. The platform recommends a suitable calculator and explains why it fits.
+### 1. Explore available calculators
+A user browses categories and sees calculator cards. Each card explains what the calculator does, who may need it, and common situations where it is useful.
 
-### Complete a calculation
+### 2. Find a calculator by describing a problem
+A user enters a natural-language description of a goal or problem, without needing to know calculator terminology. The platform identifies the likely task and recommends suitable calculators.
+
+The recommendation experience should:
+- Identify the user's intended outcome, not merely match isolated keywords.
+- Recommend a best-fit calculator and relevant alternatives where appropriate.
+- Explain why each recommendation fits the described problem.
+- Show what information the user will need before opening the calculator.
+- Ask concise follow-up questions if the problem is ambiguous or essential details are missing.
+- Avoid pretending that a recommendation is a verified result.
+
+### 3. Learn how to use a calculator
+Every calculator should have a consistent guide containing:
+- What the calculator does.
+- When and why someone would use it.
+- Who may find it useful.
+- Explanation of every input and its unit.
+- A realistic worked example with sample values.
+- Step-by-step instructions.
+- Formula and explanation of how the result is produced.
+- Assumptions, limitations, and relevant warnings.
+- How to interpret the result and useful next steps.
+
+### 4. Complete a calculation
 The user enters values, sees units and validation hints, and calculates a result. The interface provides a clear summary and a breakdown where useful.
 
-### Understand the result
-Show the formula, assumptions, units, rounding policy, and a plain-language explanation. Where appropriate, show related calculations.
-
-### Compare scenarios
-Allow users to change assumptions and compare outcomes without silently changing the original inputs.
+### 5. Understand and compare results
+Show the formula, assumptions, units, rounding policy, and a plain-language explanation. Allow users to change assumptions and compare outcomes without silently changing the original inputs. Offer related calculations when useful.
 
 ## Functional requirements
 - Search calculators by name, category, and common task.
 - Category pages with descriptions and calculator listings.
-- Guided calculator finder with concise questions.
+- Natural-language problem description / guided calculator finder.
+- Ranked calculator recommendations with reasons and relevant alternatives.
+- Follow-up questions when required to identify the right calculation.
 - Consistent input, validation, result, reset, and example patterns.
 - Simple and advanced modes where complexity warrants them.
+- User guide and worked example for every calculator.
 - Formula and methodology explanations.
 - Unit conversions where applicable.
 - Responsive layout and keyboard-accessible controls.
 - Copy/share results; export only where useful.
-- Related calculator suggestions.
-- Tests for calculation logic and validation.
+- Related calculator suggestions and next-step guidance.
+- Tests for calculation logic, validation, and recommendation rules.
+
+## Recommendation quality and safety
+- Separate calculator discovery from the actual calculation engine.
+- Never invent missing user inputs or silently assume critical values.
+- Make assumptions visible and ask for confirmation where needed.
+- If multiple calculators could fit, explain the difference and let the user choose.
+- For finance, health, legal, and other high-impact areas, show appropriate limitations and avoid presenting estimates as professional advice.
+- Natural-language matching may use rules, search, or an AI model; regardless of implementation, recommendations must be grounded in the platform's maintained calculator catalogue.
 
 ## Non-functional requirements
 - Correctness and reproducibility.
 - Fast page loads and good Core Web Vitals.
 - Accessibility target: WCAG 2.2 AA.
-- SEO-friendly pages for individual calculators.
+- SEO-friendly pages for individual calculators and categories.
 - Privacy-conscious handling of user inputs.
 - Maintainable modular architecture.
 - Clear disclaimers for health, finance, legal, and other high-impact topics.
 
 ## MVP acceptance criteria
 - A visitor can discover a calculator without signing in.
+- A visitor can browse categories and understand what each calculator is for.
+- A visitor can describe a problem and receive relevant calculator suggestions with explanations.
+- Each MVP calculator includes a user guide and worked example.
 - Inputs are validated with understandable error messages.
 - Results include units and explain relevant assumptions.
 - Calculation logic is separated from UI components.
-- Core formulas have automated tests, including edge cases.
+- Core formulas and recommendation rules have automated tests, including edge cases.
 - Pages work on mobile and desktop.
