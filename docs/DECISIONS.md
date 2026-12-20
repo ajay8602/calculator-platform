@@ -19,3 +19,9 @@ Record important decisions here, including context, options considered, decision
 - Context: Basic utility tools should be immediately accessible.
 - Decision: Keep the MVP usable without an account.
 - Consequences: Saved history and cross-device sync are deferred.
+
+## D-004: Provide two complementary calculator discovery paths
+- Status: Accepted
+- Context: Some users already know which calculator they want; others know their problem but do not know which calculator can help.
+- Decision: Support both (1) direct discovery through categories and calculator search, and (2) problem-based discovery where users describe their problem in natural language and receive relevant calculator recommendations.
+- Consequences: The homepage and navigation must make both paths easy to find. Both paths lead to the same calculator catalogue and calculator pages, so guides, formulas, validation, and calculation behavior remain consistent. Recommendations must explain why a calculator fits and ask follow-up questions when important details are missing.
