@@ -97,3 +97,15 @@ Calculation functions should not read browser state, perform network calls, or d
 
 ## Quality gates
 Every change should pass formatting/linting, TypeScript checks, unit tests, and a production build. High-impact calculators require formula review and explicit assumptions. Discovery logic should be tested for ambiguous descriptions, missing details, irrelevant matches, AI-unavailable fallback, and invalid extracted values.
+
+## Homepage entry paths and optional category context
+
+The homepage presents two entry paths side by side or in a clear visual hierarchy:
+- Natural-language problem input for users who know their goal but not the calculator name.
+- Category browsing for users who prefer to explore or already know the domain.
+
+Category selection is optional. The discovery request may include both a problem description and a selected category. In that case, pass the category as context to matching and ranking rather than creating a separate discovery pipeline.
+
+The recommendation layer should use the selected category as a preference, not an absolute filter by default. If a relevant calculator outside the selected category is a materially better match, it may be shown with a brief explanation and an option to broaden results. Direct category browsing should list the active catalogue entries for that category without requiring AI interpretation.
+
+Both entry paths resolve through the same catalogue IDs, calculator routes, guides, input schemas, and calculation modules.
