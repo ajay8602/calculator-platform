@@ -14,11 +14,11 @@ Record important decisions here, including context, options considered, decision
 - Decision: Implement calculations as pure functions separate from UI and network code.
 - Consequences: Functions are easier to test, reuse, and review.
 
-## D-003: No login for basic calculations
-- Status: Proposed
-- Context: Basic utility tools should be immediately accessible.
-- Decision: Keep the MVP usable without an account.
-- Consequences: Saved history and cross-device sync are deferred.
+## D-003: Guest-first access; accounts for persistent features
+- Status: Accepted
+- Context: Visitors should experience real product value before being asked to register. Basic calculator access should not be blocked by a login wall.
+- Decision: Guests can browse, search, discover calculators, use core calculators, complete calculations, and view results. Ask for registration contextually when a visitor requests persistent features such as saved history, favourites, saved scenarios, or cross-device sync. Preserve the current guest task and transfer it only with explicit user consent after successful authentication.
+- Consequences: The application needs a guest session strategy for temporary state, transparent AI/service usage limits, and a contextual account prompt. Authentication and persistent storage are introduced only when those features are implemented. Avoid treating IP addresses as unique identities.
 
 ## D-004: Provide two complementary calculator discovery paths
 - Status: Accepted
