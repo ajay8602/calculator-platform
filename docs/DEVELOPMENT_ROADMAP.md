@@ -4,6 +4,7 @@
 - [x] Create repository and initial documentation.
 - [x] Agree on two complementary discovery paths: direct calculator browsing and problem-based discovery.
 - [x] Prioritise problem-based discovery as the first guided user journey.
+- [x] Adopt guest-first access: core discovery and calculations work without registration.
 - [ ] Confirm product name and MVP audience.
 - [x] Propose and document the first ten calculators.
 - [ ] Confirm technology choices and deployment target.
@@ -17,11 +18,13 @@
 - [ ] Show the best-fit calculator, alternatives, and reasons for each recommendation.
 - [ ] Pass confirmed user inputs into the selected calculator where possible.
 - [ ] Add tests for matching, ranking, ambiguity, and missing information.
+- [ ] Define transparent guest AI usage limits and deterministic fallback behavior.
 
 ## Phase 2 — Direct calculator discovery
 - [ ] Add calculator categories and searchable catalogue.
 - [ ] Add calculator detail pages with guides and worked examples.
 - [ ] Add shared navigation between problem-based and direct discovery.
+- [ ] Ensure all core browsing, guides, and calculations work for guests.
 
 ## Phase 3 — Application and calculator framework
 - [ ] Initialise Next.js + TypeScript application.
@@ -39,10 +42,18 @@
 - [ ] BMI (with appropriate limitations)
 - [ ] CIDR/subnet calculator
 
-## Phase 5 — Quality and expansion
+## Phase 5 — Accounts and persistence (only after guest MVP)
+- [ ] Validate demand for saved calculations and cross-device history.
+- [ ] Select an established authentication approach; avoid custom password handling unless justified.
+- [ ] Design secure session/cookie settings, CSRF defenses, and object-level authorization.
+- [ ] Implement contextual signup/sign-in prompts only for account-dependent actions.
+- [ ] Preserve guest work and transfer it only after successful authentication and explicit user consent.
+- [ ] Add data retention, export, and deletion behavior before storing personal calculation history.
+
+## Phase 6 — Quality and expansion
 - [ ] Add scenario comparison where appropriate.
 - [ ] Improve accessibility, SEO, and performance.
 - [ ] Conduct security review and dynamic testing before production release.
 - [ ] Collect feedback and prioritise next calculators.
-- [ ] Consider accounts, saved calculations, and exports only after validating the need and defining security/privacy controls.
+- [ ] Consider premium AI usage or paid plans only after validating demand and defining transparent limits/pricing.
 - [ ] Add further domains based on demand.
