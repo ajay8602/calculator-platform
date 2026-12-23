@@ -44,7 +44,7 @@
 - [x] Add expanded Home Loan EMI boundary, validation, and financial-invariant tests.
 - [x] Extract deterministic calculator discovery matching and add Home Loan EMI query examples/tests.
 - [ ] Verify the expanded automated tests, type-check, and GitHub Pages static export in CI.
-- [ ] Percentage and discount
+- [x] Implement Percentage & Discount calculator, query matching, value extraction, and tests.
 - [ ] Compound interest
 - [ ] BMI (with appropriate limitations)
 - [ ] CIDR/subnet calculator
