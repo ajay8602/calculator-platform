@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BriefcaseBusiness, Calculator, Check, ChevronDown,
   GraduationCap, HeartPulse, Menu, Plane, Search, ShieldCheck, Sparkles,
@@ -144,7 +145,7 @@ export default function HomePage() {
               return <article key={item.id} className="rounded-2xl border border-[#e7ece8] p-5 transition hover:border-forest/25 hover:shadow-soft">
                 <div className="flex items-start justify-between gap-3"><span className="rounded-lg bg-mint px-2.5 py-1.5 text-[11px] font-semibold text-forest">{category?.name}</span>{item.status === "active" ? <span className="rounded-full bg-[#e8f5eb] px-2.5 py-1 text-[10px] font-semibold text-[#287346]">Available</span> : <span className="rounded-full bg-[#f2f3f1] px-2.5 py-1 text-[10px] font-semibold text-muted">Coming soon</span>}</div>
                 <h3 className="mt-5 text-lg font-semibold">{item.name}</h3><p className="mt-2 min-h-12 text-sm leading-6 text-muted">{item.description}</p>
-                <button disabled={item.status !== "active"} onClick={() => document.getElementById("problem")?.focus()} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline disabled:cursor-not-allowed disabled:text-muted disabled:no-underline">{item.status === "active" ? "Try as guest" : "In the roadmap"} <ArrowRight size={15} /></button>
+                {item.status === "active" ? <Link href={`/calculators/${item.id}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline">Open calculator <ArrowRight size={15} /></Link> : <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-muted">In the roadmap</span>}
               </article>;
             })}
             {visibleCalculators.length === 0 && <div className="col-span-full rounded-2xl bg-canvas p-10 text-center"><p className="font-semibold">No calculators found</p><p className="mt-2 text-sm text-muted">Try another search or choose a different category.</p><button onClick={() => { setQuery(""); setSelectedCategory("all"); }} className="mt-4 text-sm font-semibold text-forest">Clear filters</button></div>}
