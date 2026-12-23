@@ -169,3 +169,17 @@ AI may interpret a user's wording and propose candidate input values, but the re
 ## Prioritisation principles
 
 Evaluate additional candidates using user demand, frequency of use, implementation effort, risk from incorrect results, and availability of a verifiable formula. The shortlist is a proposed MVP scope, not a claim that all ten must ship together.
+
+
+## Percentage & Discount — discovery examples
+
+Expected calculator ID: `percentage-discount`.
+
+- "Calculate 15% off €200"
+- "What is 20 percent off $150?"
+- "I get 10% discount on ₹2,000"
+- "Apply a 25 per cent discount to £80"
+- "How much do I save with a 30% sale discount?"
+- "Calculate the final price after 12.5% off €240"
+
+For explicit price and discount values, discovery may prefill those values in the calculator. Missing values must remain blank or use clearly identified editable examples; the system must not invent user-provided financial inputs.
