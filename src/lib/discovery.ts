@@ -1,16 +1,23 @@
 import type { Calculator } from "./catalogue";
 
-const HOME_LOAN_TERMS = [
-  "home loan", "house loan", "housing loan", "mortgage", "home mortgage",
-  "house mortgage", "property loan", "property mortgage", "real estate loan",
-  "home financing", "emi", "loan emi", "mortgage payment", "loan repayment",
-  "monthly instalment", "monthly installment", "monthly payment", "repayment",
-];
+const INTENT_TERMS: Record<string, string[]> = {
+  "home-loan-emi": ["home loan", "house loan", "housing loan", "mortgage", "home financing", "home emi", "property mortgage"],
+  "loan-affordability": ["loan affordability", "how much loan can i afford", "how much can i borrow", "afford a house", "maximum loan", "loan eligibility", "affordable mortgage"],
+  "savings-goal": ["savings goal", "save every month", "monthly savings", "reach my savings target", "save up", "emergency fund", "savings target"],
+  "compound-interest": ["compound interest", "compounding", "future value", "investment growth", "interest compounded", "compound growth"],
+  "percentage-discount": ["discount", "percentage off", "percent off", "markdown", "price reduction", "sale price", "final price after discount"],
+  bmi: ["bmi", "body mass index", "healthy weight for my height", "weight category"],
+  "grade-percentage": ["marks percentage", "exam percentage", "grade percentage", "score percentage", "percentage of marks", "marks out of"],
+  "cidr-subnet": ["cidr", "subnet", "subnet mask", "network address", "broadcast address", "usable ip", "ip range", "hosts in a subnet"],
+  "fuel-trip-cost": ["fuel cost", "trip cost", "petrol cost", "fuel consumption", "fuel needed", "road trip expenses", "cost of driving", "mileage"],
+  "profit-margin": ["profit margin", "profit percentage", "markup", "gross profit", "selling price", "cost price", "target margin"],
+};
 
-const NON_HOME_LOAN_CONTEXT = [
-  "car", "vehicle", "auto", "bike", "motorcycle", "student", "education",
-  "personal loan", "business loan",
-];
+const NEGATIVE_CONTEXT: Record<string, string[]> = {
+  "home-loan-emi": ["car loan", "vehicle loan", "auto loan", "bike loan", "student loan", "personal loan"],
+  "percentage-discount": ["marks percentage", "exam percentage", "grade percentage", "percentage of marks"],
+  "grade-percentage": ["discount", "sale", "price off", "profit margin"],
+};
 
 function normalize(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
@@ -49,29 +56,24 @@ export function findCalculatorMatches(query: string, calculators: Calculator[], 
   const normalizedQuery = normalize(query);
   if (normalizedQuery.length < 3 || !Number.isInteger(limit) || limit < 1) return [];
 
-  const hasNonHomeLoanContext = NON_HOME_LOAN_CONTEXT.some((term) => normalizedQuery.includes(term));
-  const hasHomeLoanContext = HOME_LOAN_TERMS.some((term) => normalizedQuery.includes(term));
-  const isExplicitHomeLoan = normalizedQuery.includes("home loan") || normalizedQuery.includes("mortgage");
-  const isDiscountIntent =
-    /\bdiscount\b|\bmarkdown\b|\bprice reduction\b|\bfinal price\b|\b\d+(?:\.\d+)?\s*%\s*off\b/i.test(query) ||
-    /\b\d+(?:\.\d+)?\s*(?:percent|per\s+cent)\s+off\b/i.test(query) ||
-    (normalizedQuery.includes("off") && /[€₹$£]/.test(query));
-
   return calculators
     .map((item) => {
-      if (item.id === "home-loan-emi") {
-        if (hasNonHomeLoanContext && !isExplicitHomeLoan) return { item, score: 0 };
-        return { item, score: hasHomeLoanContext ? 20 : 0 };
-      }
-      if (item.id === "percentage-discount") {
-        return { item, score: isDiscountIntent ? 20 : 0 };
-      }
+      const terms = INTENT_TERMS[item.id] ?? [];
+      const negatives = NEGATIVE_CONTEXT[item.id] ?? [];
+      if (negatives.some((term) => normalizedQuery.includes(normalize(term)))) return { item, score: 0 };
 
-      const searchable = [item.name, ...item.tags].map(normalize);
-      const score = searchable.reduce((total, term) => {
-        if (!term) return total;
-        return total + (normalizedQuery.includes(term) ? (term.includes(" ") ? 4 : 2) : 0);
-      }, 0);
+      const explicitIntent = terms.some((term) => normalizedQuery.includes(normalize(term)));
+      const searchable = [item.name, ...item.tags, ...terms].map(normalize).filter(Boolean);
+      const phraseMatches = searchable.filter((term) => normalizedQuery.includes(term));
+      let score = phraseMatches.reduce((total, term) => total + (term.includes(" ") ? 5 : 2), 0);
+      if (explicitIntent) score += 12;
+
+      // A bare "percentage" is ambiguous; only recommend a calculator when context is clear.
+      if ((item.id === "percentage-discount" || item.id === "grade-percentage") &&
+          normalizedQuery === "percentage") score = 0;
+      if (item.id === "home-loan-emi" && /\b(car|vehicle|auto|bike|student|personal)\b/.test(normalizedQuery) &&
+          !normalizedQuery.includes("home loan") && !normalizedQuery.includes("mortgage")) score = 0;
+
       return { item, score };
     })
     .filter(({ score }) => score > 0)
