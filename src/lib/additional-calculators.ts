@@ -21,7 +21,9 @@ export const loanAffordabilitySchema = z.object({
 export type LoanAffordabilityInput = z.input<typeof loanAffordabilitySchema>;
 export function calculateLoanAffordability(input: LoanAffordabilityInput) {
   const v = loanAffordabilitySchema.parse(input);
-  const paymentCap = Math.max(0, v.monthlyIncome * v.debtToIncomePercent / 100 - v.existingMonthlyDebt);
+  const debtRatioCap = v.monthlyIncome * v.debtToIncomePercent / 100 - v.existingMonthlyDebt;
+  const cashFlowCap = v.monthlyIncome - v.monthlyExpenses - v.existingMonthlyDebt;
+  const paymentCap = Math.max(0, Math.min(debtRatioCap, cashFlowCap));
   const rate = v.annualInterestRate / 1200;
   const n = v.tenureYears * 12;
   const maxLoan = rate === 0 ? paymentCap * n : paymentCap * (1 - Math.pow(1 + rate, -n)) / rate;
