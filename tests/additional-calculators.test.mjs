@@ -23,6 +23,8 @@ test("loan affordability: existing debt reduces capacity and invalid bounds reje
   const lowDebt = calculateLoanAffordability({ monthlyIncome: 5000, monthlyExpenses: 0, existingMonthlyDebt: 500, debtToIncomePercent: 40, annualInterestRate: 5, tenureYears: 20 });
   const highDebt = calculateLoanAffordability({ monthlyIncome: 5000, monthlyExpenses: 0, existingMonthlyDebt: 1500, debtToIncomePercent: 40, annualInterestRate: 5, tenureYears: 20 });
   assert.ok(lowDebt.estimatedMaxLoan > highDebt.estimatedMaxLoan);
+  const highExpenses = calculateLoanAffordability({ monthlyIncome: 5000, monthlyExpenses: 3000, existingMonthlyDebt: 0, debtToIncomePercent: 40, annualInterestRate: 5, tenureYears: 20 });
+  assert.ok(highDebt.estimatedMaxLoan > highExpenses.estimatedMaxLoan);
   assert.throws(() => calculateLoanAffordability({ monthlyIncome: -1, existingMonthlyDebt: 0, annualInterestRate: 5, tenureYears: 20 }));
   assert.throws(() => calculateLoanAffordability({ monthlyIncome: 5000, existingMonthlyDebt: 6000, annualInterestRate: 5, tenureYears: 20, debtToIncomePercent: 40 }));
 });
