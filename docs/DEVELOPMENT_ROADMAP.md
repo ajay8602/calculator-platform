@@ -45,9 +45,11 @@
 - [x] Extract deterministic calculator discovery matching and add Home Loan EMI query examples/tests.
 - [ ] Verify the expanded automated tests, type-check, and GitHub Pages static export in CI.
 - [x] Implement Percentage & Discount calculator, query matching, value extraction, and tests.
-- [ ] Compound interest
-- [ ] BMI (with appropriate limitations)
-- [ ] CIDR/subnet calculator
+- [x] Add validated backend calculation functions for loan affordability, savings goal, compound interest, BMI, marks percentage, IPv4 CIDR/subnet, fuel trip cost, and profit margin.
+- [x] Add min/max, boundary, invalid-input, and financial/network invariant tests for all eight additional calculators.
+- [x] Expand deterministic discovery matching and tests across all ten MVP calculator IDs.
+- [ ] Build and verify calculator-specific UI routes for the remaining eight calculators.
+- [ ] Run full test suite, type-check, production build, and GitHub Pages deployment; resolve all CI failures.
 
 ## Phase 5 — Accounts and persistence (only after guest MVP)
 - [ ] Validate demand for saved calculations and cross-device history.
