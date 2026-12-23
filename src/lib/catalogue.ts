@@ -25,7 +25,7 @@ export const categories: CalculatorCategory[] = [
 ];
 
 export const calculators: Calculator[] = [
-  { id: "home-loan-emi", name: "Home Loan EMI", description: "Estimate your monthly home loan payment and total interest.", categoryId: "finance", tags: ["home loan", "mortgage", "emi", "house", "property", "loan"], status: "active" },
+  { id: "home-loan-emi", name: "Home Loan EMI", description: "Estimate your monthly home loan payment and total interest.", categoryId: "finance", tags: ["home loan", "house loan", "housing loan", "mortgage", "home mortgage", "house mortgage", "property loan", "property mortgage", "real estate loan", "home financing", "emi", "loan emi", "mortgage payment", "loan repayment", "monthly instalment", "monthly installment", "monthly payment", "repayment", "house", "property", "loan"], status: "active" },
   { id: "loan-affordability", name: "Loan Affordability", description: "Estimate a loan amount that fits your monthly budget.", categoryId: "finance", tags: ["loan", "budget", "afford", "borrowing"], status: "planned" },
   { id: "savings-goal", name: "Savings Goal", description: "Work out how much to save regularly to reach a target.", categoryId: "finance", tags: ["saving", "savings", "goal", "target"], status: "planned" },
   { id: "compound-interest", name: "Compound Interest", description: "See how savings or investments may grow over time.", categoryId: "finance", tags: ["interest", "investment", "growth", "sip"], status: "planned" },
