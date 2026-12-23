@@ -68,8 +68,8 @@ export function findCalculatorMatches(query: string, calculators: Calculator[], 
       const negatives = NEGATIVE_CONTEXT[item.id] ?? [];
       if (negatives.some((term) => normalizedQuery.includes(normalize(term)))) return { item, score: 0 };
 
-      const affordabilityIntent = /\\b(afford|affordability|eligib|qualify|borrow)\\b/.test(normalizedQuery) &&
-        /\\b(mortgage|home|house|loan)\\b/.test(normalizedQuery);
+      const affordabilityIntent = /\b(afford|affordability|eligib|qualify|borrow)\b/.test(normalizedQuery) &&
+        /\b(mortgage|home|house|loan)\b/.test(normalizedQuery);
       const explicitDiscountIntent = /\\d+(?:\\.\\d+)?%\\s*off\\b/i.test(query) ||
         /\\boff\\s*\\d+(?:\\.\\d+)?%/i.test(query);
       const explicitIntent = terms.some((term) => normalizedQuery.includes(normalize(term)));
