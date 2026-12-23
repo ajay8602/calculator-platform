@@ -24,7 +24,7 @@ export default function HomeLoanEmiForm() {
   const [currency, setCurrency] = useState("INR");
   const [submitted, setSubmitted] = useState(false);
 
-  const parsed = useMemo(() => {
+  const parsed = useMemo((): { result: ReturnType<typeof calculateHomeLoanEmi> | null; errors: Record<string, string[] | undefined> } => {
     const amount = loanAmount.trim() === "" ? NaN : Number(loanAmount);
     const rate = annualInterestRate.trim() === "" ? NaN : Number(annualInterestRate);
     const years = tenureYears.trim() === "" ? NaN : Number(tenureYears);
@@ -34,7 +34,7 @@ export default function HomeLoanEmiForm() {
       tenureYears: years,
     });
 
-    if (!validation.success) return { result: null, errors: validation.error.flatten().fieldErrors };
+    if (!validation.success) return { result: null, errors: validation.error.flatten().fieldErrors as Record<string, string[] | undefined> };
     try {
       return { result: calculateHomeLoanEmi(validation.data), errors: {} };
     } catch {
