@@ -8,6 +8,7 @@ import {
   Terminal, Wallet, X,
 } from "lucide-react";
 import { activeCalculators, calculators, categories } from "@/lib/catalogue";
+import { findCalculatorMatches } from "@/lib/discovery";
 
 const iconMap = {
   wallet: Wallet,
@@ -35,15 +36,10 @@ export default function HomePage() {
     });
   }, [query, selectedCategory]);
 
-  const suggestions = useMemo(() => {
-    const words = problem.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-    return activeCalculators
-      .map((item) => ({ item, score: item.tags.reduce((sum, tag) => sum + (words.some((word) => tag.includes(word) || word.includes(tag)) ? 2 : 0), 0) + (words.some((word) => item.name.toLowerCase().includes(word)) ? 3 : 0) }))
-      .filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 2)
-      .map((entry) => entry.item);
-  }, [problem]);
+  const suggestions = useMemo(
+    () => findCalculatorMatches(problem, activeCalculators),
+    [problem],
+  );
 
   function handleDiscover(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
