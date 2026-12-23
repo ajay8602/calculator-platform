@@ -56,6 +56,12 @@ export function findCalculatorMatches(query: string, calculators: Calculator[], 
   const normalizedQuery = normalize(query);
   if (normalizedQuery.length < 3 || !Number.isInteger(limit) || limit < 1) return [];
 
+  // Explicit numeric "X% off" phrasing is an unambiguous discount request.
+  if (/\d+(?:\.\d+)?\s*%\s*off\b/i.test(query)) {
+    const discount = calculators.find((item) => item.id === "percentage-discount");
+    if (discount) return [discount].slice(0, limit);
+  }
+
   return calculators
     .map((item) => {
       const terms = INTENT_TERMS[item.id] ?? [];
