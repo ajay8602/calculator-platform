@@ -29,6 +29,8 @@ jobs:
           package-manager-cache: false
       - name: Install dependencies
         run: npm install
+      - name: Run calculator tests
+        run: npm test
       - name: Type-check
         run: npm run typecheck
       - name: Build static site
