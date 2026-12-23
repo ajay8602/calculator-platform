@@ -8,7 +8,7 @@ import {
   Terminal, Wallet, X,
 } from "lucide-react";
 import { activeCalculators, calculators, categories } from "@/lib/catalogue";
-import { findCalculatorMatches } from "@/lib/discovery";
+import { findCalculatorMatches, getCalculatorHref } from "@/lib/discovery";
 
 const iconMap = {
   wallet: Wallet,
@@ -108,7 +108,7 @@ export default function HomePage() {
               </form>
               {showResults && <div className="mt-5 rounded-2xl border border-forest/15 bg-mint/60 p-4" aria-live="polite">
                 <p className="text-sm font-semibold text-forest">Your starting point</p>
-                {suggestions.length > 0 ? <>{suggestions.map((item) => <div key={item.id} className="mt-3 rounded-xl bg-white p-3"><p className="text-sm font-semibold">{item.name}</p><p className="mt-1 text-xs leading-5 text-muted">{item.description}</p><span className="mt-2 inline-block text-[11px] font-semibold text-forest">Available in the catalogue</span></div>)}<p className="mt-3 text-xs leading-5 text-muted">This first preview uses catalogue keyword matching. AI-assisted understanding and follow-up questions will be added in a later milestone.</p></> : <p className="mt-2 text-xs leading-5 text-muted">We don’t have a confident match in the currently active calculators yet. Try searching the catalogue below or browse a category.</p>}
+                {suggestions.length > 0 ? <>{suggestions.map((item) => <div key={item.id} className="mt-3 rounded-xl bg-white p-3"><p className="text-sm font-semibold">{item.name}</p><p className="mt-1 text-xs leading-5 text-muted">{item.description}</p><Link href={getCalculatorHref(item, problem)} className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-forest hover:underline">Open this calculator <ArrowRight size={12} /></Link></div>)}<p className="mt-3 text-xs leading-5 text-muted">This first preview uses catalogue keyword matching. AI-assisted understanding and follow-up questions will be added in a later milestone.</p></> : <p className="mt-2 text-xs leading-5 text-muted">We don’t have a confident match in the currently active calculators yet. Try searching the catalogue below or browse a category.</p>}
               </div>}
               <p className="mt-4 text-center text-[11px] text-muted">Try it as a guest · No sign-up or credit card required</p>
             </div>
