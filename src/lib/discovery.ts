@@ -62,11 +62,18 @@ export function findCalculatorMatches(query: string, calculators: Calculator[], 
       const negatives = NEGATIVE_CONTEXT[item.id] ?? [];
       if (negatives.some((term) => normalizedQuery.includes(normalize(term)))) return { item, score: 0 };
 
+      const affordabilityIntent = /\\b(afford|affordability|eligib|qualify|borrow)\\b/.test(normalizedQuery) &&
+        /\\b(mortgage|home|house|loan)\\b/.test(normalizedQuery);
+      const explicitDiscountIntent = /\\d+(?:\\.\\d+)?%\\s*off\\b/i.test(query) ||
+        /\\boff\\s*\\d+(?:\\.\\d+)?%/i.test(query);
       const explicitIntent = terms.some((term) => normalizedQuery.includes(normalize(term)));
       const searchable = [item.name, ...item.tags, ...terms].map(normalize).filter(Boolean);
       const phraseMatches = searchable.filter((term) => normalizedQuery.includes(term));
       let score = phraseMatches.reduce((total, term) => total + (term.includes(" ") ? 5 : 2), 0);
       if (explicitIntent) score += 12;
+      if (item.id === "percentage-discount" && explicitDiscountIntent) score += 16;
+      if (item.id === "loan-affordability" && affordabilityIntent) score += 20;
+      if (item.id === "home-loan-emi" && affordabilityIntent) score = 0;
 
       // A bare "percentage" is ambiguous; only recommend a calculator when context is clear.
       if ((item.id === "percentage-discount" || item.id === "grade-percentage") &&
