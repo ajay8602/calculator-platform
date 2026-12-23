@@ -22,7 +22,22 @@ AI may interpret a user's wording and propose candidate input values, but the re
 - **ID:** `home-loan-emi`
 - **Category:** Finance
 - **Purpose:** Estimate the periodic instalment for a principal, interest rate, and repayment tenure.
-- **Example user phrases:** "What will my monthly home loan EMI be?"; "I want to buy a house and estimate my mortgage payment."
+- **Example user phrases:**
+  - "What will my monthly home loan EMI be?"
+  - "I want to buy a house and estimate my mortgage payment."
+  - "Calculate the EMI for a ₹50 lakh home loan at 8.5% for 20 years."
+  - "How much will I pay every month for a mortgage?"
+  - "What is the monthly instalment on a housing loan?"
+  - "I am buying a property. Estimate the loan repayment."
+  - "If I borrow €250,000 to buy an apartment, what is my monthly payment?"
+  - "How much interest will I pay over the full home loan?"
+  - "Compare a 15-year and 25-year mortgage."
+  - "What happens to my EMI if the interest rate increases?"
+  - "Can I afford a house with a monthly payment of ₹35,000?" (related to Loan Affordability; ask for income and existing obligations)
+  - "I know the house price and down payment. How much do I need to borrow?" (derive principal only after confirming fees or other financed costs)
+  - "My loan amount is ₹40 lakh, but I don't know the interest rate." (ask for rate; do not invent one)
+  - "I pay €1,200 per month. What loan amount does that support?" (related to Loan Affordability; requires rate and tenure)
+  - "Calculate my car loan EMI." (must not be misclassified as a home loan)
 - **Required inputs:** Loan principal (currency amount); annual interest rate (percentage); tenure (months or years).
 - **Optional inputs:** Payment frequency (default monthly, explicitly shown); fees or insurance (not included in standard EMI unless separately modelled).
 - **Outputs:** Periodic EMI, total repayment, total interest, and optionally an amortisation schedule.
