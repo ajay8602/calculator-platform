@@ -40,7 +40,10 @@
 - [ ] Run local install, typecheck, lint, and production build; fix all findings.
 
 ## Phase 4 — First calculators
-- [x] Implement the Home Loan EMI calculator with validated inputs, deterministic calculations, result breakdown, and usage guidance.\n- [ ] Verify the Home Loan EMI automated tests and GitHub Pages static export in CI.
+- [x] Implement the Home Loan EMI calculator with validated inputs, deterministic calculations, result breakdown, and usage guidance.
+- [x] Add expanded Home Loan EMI boundary, validation, and financial-invariant tests.
+- [x] Extract deterministic calculator discovery matching and add Home Loan EMI query examples/tests.
+- [ ] Verify the expanded automated tests, type-check, and GitHub Pages static export in CI.
 - [ ] Percentage and discount
 - [ ] Compound interest
 - [ ] BMI (with appropriate limitations)
