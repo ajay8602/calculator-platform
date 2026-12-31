@@ -16,6 +16,10 @@ const titles: Record<string, string> = {
   "profit-margin": "Profit Margin",
 };
 
+export function generateStaticParams() {
+  return Object.keys(titles).map((calculatorId) => ({ calculatorId }));
+}
+
 export async function generateMetadata({ params }: { params: RouteParams }): Promise<Metadata> {
   const { calculatorId } = await params;
   const title = titles[calculatorId] ?? "Calculator";
