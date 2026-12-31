@@ -15,6 +15,7 @@ const INTENT_TERMS: Record<string, string[]> = {
 
 const NEGATIVE_CONTEXT: Record<string, string[]> = {
   "home-loan-emi": ["car loan", "vehicle loan", "auto loan", "bike loan", "student loan", "personal loan"],
+  "loan-affordability": ["car loan", "vehicle loan", "auto loan", "bike loan", "student loan", "personal loan"],
   "percentage-discount": ["marks percentage", "exam percentage", "grade percentage", "percentage of marks"],
   "grade-percentage": ["discount", "sale", "price off", "profit margin"],
 };
@@ -70,8 +71,8 @@ export function findCalculatorMatches(query: string, calculators: Calculator[], 
 
       const affordabilityIntent = /\b(afford|affordability|eligib|qualify|borrow)\b/.test(normalizedQuery) &&
         /\b(mortgage|home|house|loan)\b/.test(normalizedQuery);
-      const explicitDiscountIntent = /\\d+(?:\\.\\d+)?%\\s*off\\b/i.test(query) ||
-        /\\boff\\s*\\d+(?:\\.\\d+)?%/i.test(query);
+      const explicitDiscountIntent = /\d+(?:\.\d+)?%\s*off\b/i.test(query) ||
+        /\boff\s*\d+(?:\.\d+)?%/i.test(query);
       const explicitIntent = terms.some((term) => normalizedQuery.includes(normalize(term)));
       const searchable = [item.name, ...item.tags, ...terms].map(normalize).filter(Boolean);
       const phraseMatches = searchable.filter((term) => normalizedQuery.includes(term));
