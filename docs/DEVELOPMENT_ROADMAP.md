@@ -17,39 +17,36 @@
 - [ ] Define follow-up questions for missing or ambiguous information.
 - [ ] Show the best-fit calculator, alternatives, and reasons for each recommendation.
 - [ ] Pass confirmed user inputs into the selected calculator where possible.
-- [ ] Add tests for matching, ranking, ambiguity, and missing information.
+- [x] Add deterministic matching tests across the ten calculator IDs.
 - [ ] Define transparent guest AI usage limits and deterministic fallback behavior.
 
 ## Phase 2 — Direct calculator discovery
 - [x] Implement the initial catalogue-driven homepage category grid.
 - [x] Implement initial calculator search and category filtering.
-- [ ] Add calculator detail pages with guides and worked examples.
-- [ ] Add shared navigation between problem-based and direct discovery.
-- [ ] Ensure all core browsing, guides, and calculations work for guests.
+- [x] Add calculator pages for all ten MVP calculators.
+- [ ] Add richer calculator-specific guides and worked examples for every calculator.
+- [x] Add shared navigation between problem-based and direct discovery.
+- [x] Ensure all core browsing and calculations work for guests.
 
 ## Phase 3 — Application and calculator framework
 - [x] Initialise Next.js + TypeScript application scaffold.
 - [x] Add Tailwind CSS and shared root layout.
 - [x] Add initial baseline security response headers.
-- [ ] Define shared input/result/formula contracts.
-- [ ] Add schema-based server-side validation, formatting, and unit utilities.
-- [ ] Add reusable result and explanation components.
-- [ ] Add rate limiting, request bounds, and abuse controls for API endpoints.
+- [x] Define and implement validated deterministic calculation functions.
+- [x] Add reusable calculator form and result presentation patterns.
+- [ ] Add rate limiting, request bounds, and abuse controls for future API endpoints.
 - [ ] Add CSP with deployment-appropriate nonce handling.
-- [ ] Add lint, type-check, tests, production build, dependency scanning, and secret scanning workflows.
+- [ ] Add dependency scanning and secret scanning workflows.
 - [ ] Run local install, typecheck, lint, and production build; fix all findings.
 
 ## Phase 4 — First calculators
-- [x] Implement the Home Loan EMI calculator with validated inputs, deterministic calculations, result breakdown, and usage guidance.
-- [x] Add expanded Home Loan EMI boundary, validation, and financial-invariant tests.
-- [x] Extract deterministic calculator discovery matching and add Home Loan EMI query examples/tests.
-- [ ] Verify the expanded automated tests, type-check, and GitHub Pages static export in CI.
-- [x] Implement Percentage & Discount calculator, query matching, value extraction, and tests.
-- [x] Add validated backend calculation functions for loan affordability, savings goal, compound interest, BMI, marks percentage, IPv4 CIDR/subnet, fuel trip cost, and profit margin.
-- [x] Add min/max, boundary, invalid-input, and financial/network invariant tests for all eight additional calculators.
-- [x] Expand deterministic discovery matching and tests across all ten MVP calculator IDs.
-- [ ] Build and verify calculator-specific UI routes for the remaining eight calculators.
-- [ ] Run full test suite, type-check, production build, and GitHub Pages deployment; resolve all CI failures.
+- [x] Implement Home Loan EMI with validated inputs, deterministic calculations, result breakdown, and usage guidance.
+- [x] Implement Percentage & Discount with query value extraction and calculation tests.
+- [x] Implement validated calculation functions for loan affordability, savings goal, compound interest, BMI, marks percentage, IPv4 CIDR/subnet, fuel trip cost, and profit margin.
+- [x] Add min/max, boundary, invalid-input, and invariant tests for the MVP calculator functions.
+- [x] Add reusable guest-facing UI routes for the remaining eight MVP calculators.
+- [ ] Verify the expanded automated tests, type-check, production build, and GitHub Pages deployment.
+- [ ] Review all ten calculator result labels, units, examples, and edge cases.
 
 ## Phase 5 — Accounts and persistence (only after guest MVP)
 - [ ] Validate demand for saved calculations and cross-device history.
