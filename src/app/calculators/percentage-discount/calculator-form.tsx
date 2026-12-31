@@ -36,7 +36,10 @@ export default function PercentageDiscountForm() {
     if (price !== null || discount !== null) setSubmitted(true);
   }, []);
 
-  const parsed = useMemo(() => {
+  const parsed = useMemo<{
+    result: ReturnType<typeof calculatePercentageDiscount> | null;
+    errors: Record<string, string[] | undefined>;
+  }>(() => {
     const price = originalPrice.trim() === "" ? NaN : Number(originalPrice);
     const discount = discountPercent.trim() === "" ? NaN : Number(discountPercent);
     const validation = percentageDiscountInputSchema.safeParse({
