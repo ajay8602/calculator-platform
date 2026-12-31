@@ -14,8 +14,8 @@ A guest-first, AI-assisted calculator platform. Visitors can browse, discover, a
 - Next.js App Router
 - React + TypeScript
 - Tailwind CSS
-- Zod for schema validation at trust boundaries
-- Vitest / Playwright planned for tests
+- Zod for schema validation
+- Node.js test runner for calculator and discovery tests
 
 ## Run locally
 Requires Node.js 20.9 or later.
@@ -30,16 +30,17 @@ Open http://localhost:3000.
 Before opening a pull request, run:
 
 ```bash
+npm test
 npm run typecheck
 npm run lint
 npm run build
 ```
 
 ## Current implementation status
-The first homepage foundation is in place: responsive guest-first landing page, catalogue-driven categories, calculator search/filtering, and a clearly labelled deterministic keyword preview. The preview is not an AI integration and does not perform calculations yet. Home Loan EMI is the first planned working calculator.
+The homepage supports guest-first calculator browsing, category filters, catalogue search, and deterministic problem-to-calculator matching. Ten MVP calculators have deterministic calculation functions and automated tests. Guest-facing pages are implemented for Home Loan EMI, Percentage & Discount, and the remaining eight MVP calculators through a shared calculator workbench. The natural-language discovery preview is deterministic keyword matching, not an AI integration. AI interpretation, follow-up questions, richer guides, and account persistence remain future work.
 
 ## Security
-See [docs/SECURITY.md](docs/SECURITY.md). The initial app disables the X-Powered-By header and adds baseline browser security headers. Server-side validation, abuse/rate controls, CSP with deployment-appropriate nonce handling, and automated security checks must be implemented and verified before production. No application can be guaranteed completely secure.
+See [docs/SECURITY.md](docs/SECURITY.md). Calculator inputs are validated with Zod before deterministic calculation, results are computed locally in the browser, and no login is required. The initial app disables the X-Powered-By header and adds baseline browser security headers. CSP, automated dependency/secret scanning, and a production security review remain outstanding. No application can be guaranteed completely secure.
 
 ## Documentation
 - [Project vision](docs/PROJECT_VISION.md)
